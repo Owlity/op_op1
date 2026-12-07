@@ -1,6 +1,8 @@
+
+from flask import Flask, render_template, request, redirect, url_for
 import pymysql
-from flask import Flask, render_template, request
 import random
+
 
  
 app = Flask(__name__)
@@ -37,6 +39,14 @@ def order():
         print(produkt)
         print(items)    
         return render_template("resultat.html", items=items, produkt=produkt, navn=navn, pnummer=pnummer, email=email)
+    with (
+       koble_til_database() as forbindelse,
+       forbindelse.cursor() as peker,
+    ):
+       sql = "INSERT INTO user (navn, epost pnummer) VALUES (%s, %s, %s)"
+       verdier = (navn, email, pnummer)
+       peker.execute(sql, verdier)
+       forbindelse.commit()
 
 
    #  with (
