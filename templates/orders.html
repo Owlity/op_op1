@@ -2,39 +2,44 @@
 {% block content %}
 <div class="orderpage">
 
-    <div class="produktype">
-        <label>hva vil du bestille?</label>
-        <form action="/order" method="POST">
-            <select name="items" id="items">
-                {% for items in itemliste %}
-                <option value="{{ items }}">{{ items }}</option>
+    <form action="/order" method="POST">
+        <div class="produktype">
+            <label for="produkt_id">
+                Hva vil du bestille?
+            </label>
+            <select name="produkt_id" id="produkt_id" required>
+                <option value="">Velg et produkt</option>
+                {% for produkt in produkter %}
+                <option value="{{ produkt.produkt_id }}">
+                    {{ produkt.produkt_navn }} - {{ produkt.pris }} kr
+                </option>
                 {% endfor %}
             </select>
-    </div>
+        </div>
 
-    <div class="betalingsmetode">
-        <p>hvordan vil du betale?</p>
-        <input type="radio" name="produkt" value="med kort" id="produkt"> Kort
-        <input type="radio" name="produkt" value="med giftcard"> Gavekort
-        <input type="radio" name="produkt" value="fysisk"> Fysisk
-    </div>
+        <div class="betalingsmetode">
+            <p>Hvordan vil du betale?</p>
+            <label><input type="radio" name="betalingsmetode" value="Kort" required>Kort</label>
+            <label><input type="radio" name="betalingsmetode" value="Gavekort">Gavekort</label>
+            <label><input type="radio" name="betalingsmetode" value="Fysisk">Fysisk</label>
+        </div>
 
-    <div class="navn">
-        <br><label>Navn</label>
-        <input type="text" name="navn"><br>
-    </div>
+        <div class="navn">
+            <label for="navn">Navn</label>
+            <input type="text" id="navn" name="navn" required>
+        </div>
 
-    <div class="mail">
-        <label>E-mail</label>
-        <input type="email" name="email"><br>
-    </div>
+        <div class="mail">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+        </div>
 
-    <div class="pnum">
-        <label>Personnummer</label>
-        <input type="number" name="pnummer"><br>
-    </div>
+        <div class="pnum">
+            <label>Personnummer</label>
+            <input type="number" name="pnummer"><br>
+        </div>
 
-    <button type="submit">Send</button>
+        <button type="submit">Send</button>
 
     </form>
 </div>

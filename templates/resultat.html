@@ -1,7 +1,14 @@
-    {% extends "base.html" %}
-    {% block content %}
-    <div class="resultat">
-    <h1>du er {{navn}}<br>Du bestilte {{items}}<br>
-        du betaler med {{produkt}}<br>personnummeret ditt er {{pnummer}}<br>{{email}}</h1>
-    </div>
-    {% endblock %}
+{% extends "base.html" %}
+{% block content %}
+
+<div class="resultat">
+    <h1>Takk for bestillingen, {{ bestilling.navn }}!</h1>
+    <h2>Ordrenummer: {{ bestilling.order_id }}</h2>
+    <p>Du bestilte {{ bestilling.produkt_navn }}</p>
+    <p>Pris: {{ bestilling.pris_ved_kjop }} NOK</p>
+    <p>Du betaler med {{ bestilling.betalingsmetode }}</p>
+    <p>E-post: {{ bestilling.epost }}</p>
+    <p>Dato: {{ bestilling.date_time }}</p>
+</div>
+
+{% endblock %}
