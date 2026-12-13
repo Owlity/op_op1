@@ -36,3 +36,19 @@ Hvordan skal brukeren navigere uten mus?
     tab og enter
 Hvordan sikrer du at skjema, tekst og farger er tilgjengelige?
     bruk color wheel, lag klar kontrast men pass på at det ser bra ut fortsatt. 
+
+
+
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+    Dette prosjektet er en nettbutikk som bruker html, css, python, og mariadb  for å samle data i en database og sende ut. nettsiden består av:
+    (
+    index: hjemme menyen med alle produktene listet og footer,
+    about: all informasjonen om nettsiden,
+    base: alle delt objekter gjennom alle sider
+    orders: bestille produkt og registrere deg, 
+    resultat: displayer resultatet )
+    styling bruker css og premært flexbox for order design. 
+    Du kan finne setup guiden i static/database.sql.

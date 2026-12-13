@@ -16,9 +16,7 @@
 
     <div>
         <img
-            src="{{ url_for('static', filename='images/' ~ produkt.bilde_nummer) }}"
-            alt="{{ produkt.produkt_navn }}"
-        >
+            src="{{ url_for('static', filename='images/' ~ produkt.bilde_nummer) }}" alt="{{ produkt.produkt_navn }}">
 
         <p>{{ produkt.produkt_navn }}</p>
 
