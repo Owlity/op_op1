@@ -18,10 +18,25 @@ def koble_til_database():
     )
     return forbindelse
 
+def hent_produkter():
+    with (
+        koble_til_database() as forbindelse,
+        forbindelse.cursor() as peker,
+    ):
+        sql = "SELECT * FROM produkter ORDER BY produkt_id"
+        peker.execute(sql)
+        produktliste = peker.fetchall()
+
+    return produktliste
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    produkter = hent_produkter()
+
+    return render_template(
+        "index.html",
+        produkter=produkter
+    )
 
 
 @app.route("/order")
